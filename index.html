@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Transfer Matrix Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Style Transfer Matrix Lab</h1>
+    <p>Image-style experimentation using convolution kernels and RGB transformation matrices.</p>
+  </header>
+
+  <main>
+    <section class="panel canvases">
+      <h2>Input / Output</h2>
+      <div class="grid">
+        <canvas id="source" width="420" height="300"></canvas>
+        <canvas id="output" width="420" height="300"></canvas>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <h2>Style Controls</h2>
+      <label>Kernel
+        <select id="kernel">
+          <option value="identity">Identity</option>
+          <option value="sharpen">Sharpen</option>
+          <option value="edge">Edge Detect</option>
+          <option value="emboss">Emboss</option>
+          <option value="gaussian">Gaussian Blur</option>
+        </select>
+      </label>
+      <label>Matrix preset
+        <select id="matrixPreset">
+          <option value="cinema">Cinema Teal</option>
+          <option value="warm">Warm Sunset</option>
+          <option value="mono">High Contrast Mono</option>
+          <option value="cyber">Cyber Neon</option>
+          <option value="neutral">Neutral</option>
+        </select>
+      </label>
+      <label>Blend
+        <input id="blend" type="range" min="0" max="100" value="75" />
+      </label>
+      <label>Saturation boost
+        <input id="sat" type="range" min="0" max="200" value="120" />
+      </label>
+      <div class="actions">
+        <button id="regenerate">Regenerate Source</button>
+        <button id="apply">Apply Style</button>
+      </div>
+      <p id="meta"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
